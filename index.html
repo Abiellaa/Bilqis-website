@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Bilqis Hauna Aulia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --earth-blue: #4a90e2;
+            --leaf-green: #52b788;
+            --space-dark: #1a1d23;
+            --soft-clay: #fdfaf6;
+            --dark-slate: #2d3436;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes rotateEarth {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes starPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--soft-clay);
+            color: var(--dark-slate);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Decor --- */
+        .decor-star {
+            position: absolute;
+            color: var(--earth-blue);
+            font-size: 10px;
+            animation: starPulse 3s infinite;
+            z-index: -1;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 600px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 12px 30px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-slate);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--earth-blue); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(74, 144, 226, 0.05), transparent),
+                radial-gradient(circle at 90% 80%, rgba(82, 183, 136, 0.05), transparent);
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .profile-frame {
+            width: 180px;
+            height: 180px;
+            background: white;
+            padding: 10px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 0 20px 40px rgba(74, 144, 226, 0.2);
+            margin-bottom: 25px;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+            border: 2px solid var(--earth-blue);
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--earth-blue), var(--leaf-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .badge-tag {
+            background: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            color: var(--dark-slate);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .moving-globe {
+            display: inline-block;
+            font-size: 2.0rem; 
+            margin-left: 5px;  
+            vertical-align: middle; 
+            animation: rotateEarth 5s linear infinite;
+        }
+
+        /* --- Sections --- */
+        section { padding: 100px 10%; max-width: 1100px; margin: auto; position: relative; }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--dark-slate);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .about-content {
+            background: white;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(74, 144, 226, 0.1);
+        }
+
+        .about-content::after {
+            content: '⛰️';
+            position: absolute;
+            bottom: -20px;
+            right: 20px;
+            font-size: 110px; 
+            opacity: 0.3;   
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.1)); 
+            pointer-events: none;
+            z-index: 0;
+            transition: all 0.5s ease;
+        }
+
+        .about-content:hover::after {
+            opacity: 0.5;
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            color: #4b5563;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Grid Card --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+        .skill-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .skill-card:hover { 
+            transform: translateY(-15px); 
+            box-shadow: 0 25px 50px rgba(74, 144, 226, 0.15);
+            border-color: var(--earth-blue);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- Experience & Education Item --- */
+        .exp-item {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 5px solid var(--earth-blue);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .exp-item:hover {
+            background: white;
+            transform: translateX(10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+
+        .exp-item h4 { color: var(--earth-blue); font-size: 1.1rem; }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 80px 20px;
+            background: #fff;
+            border-radius: 60px 60px 0 0;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.02);
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px; height: 50px;
+            background: var(--soft-clay);
+            border-radius: 15px;
+            margin: 0 10px;
+            color: var(--dark-slate);
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-btn:hover {
+            background: var(--earth-blue);
+            color: white;
+            transform: translateY(-5px) rotate(10deg);
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: var(--earth-blue); border-radius: 10px; }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 7%; }
+            .about-content { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="decor-star" style="top: 15%; left: 10%;">✨</div>
+    <div class="decor-star" style="top: 40%; right: 15%;">⭐</div>
+    <div class="decor-star" style="top: 70%; left: 20%;">✨</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="profile-frame">
+            <img src="bilqis.jpg" alt="Bilqis Hauna Aulia">
+        </div>
+        <div class="badge-tag">
+            Student | Earth Science Enthusiast <span class="moving-globe">🌍</span>
+        </div>
+        <h1>Bilqis Hauna Aulia</h1>
+        <p style="max-width: 650px; color: #636e72; font-size: 1.1rem; font-style: italic;">
+           Exploring the wonders beneath our feet, the depths of our oceans, and the mysteries of the infinite skies. 🏔️🌊🔭
+        </p>
+    </section>
+
+    <section id="about">
+        <h2> 🔍 About Me </h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>
+                    Saya adalah seorang pelajar di SMAN 1 Subang yang memiliki ketertarikan terhadap sains kebumian. 
+                    Bagi saya, memahami dinamika planet bukan sekadar hobi, melainkan sebuah perjalanan ilmiah untuk menguak rahasia alam. 🌍
+                </p>
+                <p>
+                    Ketertarikan ini mendorong saya untuk mendalami berbagai fenomena alam melalui kajian ilmiah, 
+                    khususnya pada bidang Geologi, Meteorologi, Klimatologi, Oseanografi dan Astronomi. Melalui proses eksplorasi ini, 
+                    saya terus mengasah pemahaman serta kecintaan saya terhadap ilmu pengetahuan alam. 🔬💎
+                </p>
+                <p>
+                    Sebagai langkah strategis masa depan, saya berencana untuk melanjutkan studi di Program Studi Teknik Geologi. 
+                    Saya ingin memperdalam keilmuan secara profesional agar kelak dapat berkontribusi bagi perkembangan ilmu di bidang kebumian. 🎓✨
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2><span style="font-size: 2.5rem;">🎓</span> Education</h2>
+        <div style="max-width: 800px;"> <div class="exp-item">
+                <h4>SMAN 1 Subang</h4>
+                <p>2023 - Sekarang</p>
+            </div>
+            <div class="exp-item">
+                <h4>SMPN 1 Subang</h4>
+                <p>2020 - 2023</p>
+            </div>
+            <div class="exp-item">
+                <h4>SDN Soklat Subang</h4>
+                <p>2014 - 2020</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2><span style="font-size: 2.5rem;">⚒️</span> Skills </h2>
+        <div class="grid">
+            <div class="skill-card">
+                <span class="skill-icon">🔬</span>
+                <h3>Earth Analysis</h3>
+                <p>Menganalisis fenomena geologi dasar dan pemahaman sistem iklim global.</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">🎨</span>
+                <h3>Creative Visualization</h3>
+                <p>Mengomunikasikan data melalui desain infografis Canva yang menarik.</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">✍️</span>
+                <h3>Scientific Writing</h3>
+                <p>Penyusunan laporan ilmiah sederhana yang sistematis.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="grid">
+            <div>
+                <h2><span style="font-size: 2.5rem;">🏆</span>Achievements</h2>
+                <div class="exp-item">
+                    <h4>🥇 Medali Emas OSN-K Bidang Kebumian</h4>
+                    <p>Juara 1 Tingkat Kabupaten/Kota Subang (2025) 🗺️</p>
+                </div>
+                <div class="exp-item">
+                    <h4>🚀 Peserta OSN-P Bidang Kebumian</h4>
+                    <p>Tingkat Provinsi Jawa Barat (2025) 🌍</p>
+                </div>
+                <div class="exp-item">
+                    <h4>✨ Peserta OSN-K Bidang Astronomi</h4>
+                    <p>Tingkat Kabupaten/Kota Subang (2024) 🔭</p>
+                </div>
+            </div>
+
+            <div>
+                <h2><span style="font-size: 2.5rem;">🧭</span>Experience</h2>
+                <div class="exp-item">
+                    <h4>📚Sekretaris Ekstrakurikuler KIR</h4>
+                    <p> SMAN 1 Subang </p>
+                </div>
+                <div class="exp-item">
+                    <h4>📚 Sekretaris Ekstrakurikuler BAsS</h4>
+                    <p> SMPN 1 Subang </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 style="justify-content: center; margin-bottom: 20px;">Mari Terkoneksi!️</h2>
+        <div style="margin-bottom: 40px;">
+            <a href="mailto:bilqishauna29@gmail.com" class="social-btn"><i class="fas fa-envelope"></i></a>
+            <a href="https://instagram.com/bilqishaauna" class="social-btn"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="font-weight: 800; color: var(--earth-blue);">BILQIS HAUNA AULIA</p>
+        <p style="font-size: 0.8rem; color: #999; margin-top: 10px;"> Terbuka untuk kolaborasi atau sekadar berbagi ilmu tentang kebumian. </p>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.2 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach((section) => {
+            section.style.opacity = "0";
+            section.style.transform = "translateY(40px)";
+            section.style.transition = "all 0.8s cubic-bezier(0.4, 0, 0.2, 1)";
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
